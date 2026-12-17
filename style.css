@@ -28,6 +28,51 @@ Also think about better organization and whether there is a better way to nest t
 	--font-serif: 'Sentient', serif;
 	--font-sans: 'Switzer', sans-serif;
 
+	--font-humanist: 'linotype-sabon', serif;
+	--font-transitional: 'berthold-baskerville-pro', serif;
+	--font-modern: 'bodoni-std', serif;
+	--font-slab: 'clarendon-urw', serif;
+	--font-humanist-sans: 'gill-sans-nova', sans-serif;
+	--font-transitional-sans: 'helvetica-lt-pro', sans-serif;
+	--font-geometric-sans: 'futura-pt', sans-serif;
+
+	/* Type size */
+	--type-text: 1.125rem;
+	--type-label: 0.75rem;
+
+	--type-heading: clamp(1.75rem, 1rem + 3vw, 3.25rem);
+	--type-title: clamp(2.5rem, 1rem + 6vw, 6rem);
+	--type-quote: clamp(2rem, 0.75rem + 5vw, 5rem);
+	--type-specimen: clamp(2.5rem, 1rem + 5vw, 5rem);
+	--type-specimen-big: clamp(3rem, 14vw, 12rem);
+	--type-hero: clamp(8rem, 38vw, 21rem);
+
+	/* Line height */
+	--leading-text: 1.6;
+	--leading-display: 1;
+
+	/* Line length */
+	--measure-text: 65ch;
+	--measure-response: 55ch;
+
+	/* Space */
+	--space-tight: 0.5rem;
+	--space-paragraph: 1.25rem;
+	--space-block: clamp(2.5rem, 6vw, 5rem);
+	--space-section: clamp(4rem, 10vw, 8rem);
+	--space-page-block: 3rem;
+	--space-page-inline: 1.5rem;
+	--gutter: 2rem;
+	--peek: 8rem;
+
+	/* Border */
+	--border: 0.1rem;
+
+	/* Tracking */
+	--tracking-caps: 0.1rem;
+
+
+
 	/* Size */
 	--size-2xs: calc(var(--size-sm) / 10); /* 0.1rem */
 	--size-xs: calc(var(--size-sm) / 2); /* 0.5rem */
@@ -44,43 +89,8 @@ Also think about better organization and whether there is a better way to nest t
 }
 
 * + * {
-	margin-block-start: var(--size-sm);
+	margin-block-start: var(--space-paragraph);
 }
-
-
-h2 {
-	font-family: var(--font-serif);
-	font-weight: 500;
-	font-style: normal;
-	font-size: calc(var(--size-md));
-	letter-spacing: var(--size-2xs);
-}
-
-h3, summary {
-	font-family: var(--font-serif);
-	font-weight: 500;
-	font-style: normal;
-	font-size: calc(var(--size-sm-md));
-	letter-spacing: var(--size-2xs);
-}
-
-h4 {
-	font-family: var(--font-sans);
-	font-weight: 700;
-	font-style: normal;
-	font-size: var(--size-sm-md);
-	letter-spacing: var(--size-2xs);
-}
-
-
-
-a[href*='.pdf']{
-	font-weight: 500;
-	text-decoration-line: underline;
-	&::after { content: ' »'; }
-	&:hover { color: var(--color-res); }
-}
-
 
 body {
 	background-color: var(--color-bg);
@@ -88,54 +98,13 @@ body {
 	font-family: var(--font-serif);
 	font-weight: 300;
 	font-style: normal;
-	font-size: calc(1.4 * var(--size-sm));
-	line-height: 1.8;
+	font-size: var(--type-text);
+	line-height: var(--leading-text);
 
-	header {
-		hgroup {
-			font-family: var(--font-serif);
-			font-weight: 400;
-			font-style: normal;
-			font-size: calc(1.4 * var(--size-sm));
-			line-height: 1;
-		}
+	margin-block: var(--space-page-block);
+	margin-inline: var(--space-page-inline);
+	overflow-x: clip;
 
-		p {
-			line-height: 1;
-		}
-
-		nav {
-			font-size: calc(1.2 * var(--size-sm));
-			line-height: 1;
-			margin-block-start: var(--size-xl);
-			margin-block-end: var(--size-2xl);
-
-			/* I want to indent the navigation list, so I searched on MDN for how to do it. */
-			/* https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-indent */
-
-			/* I originally added the same class to every nested navigation item. Based on the feedback, I realized I could use the nested HTML structure as the CSS selector instead. */
-			/* ul ul li means an li that is inside a ul nested within another ul. */
-
-			ul ul li {
-				text-indent: var(--size-sm-md);
-
-				&::before {
-					content: '»';
-					margin-inline-end: var(--size-xs);
-				}
-			}
-			/* Spacing between two navigation groups */
-			ul ul {
-				margin-block-start: var(--size-sm);
-				margin-block-end: var(--size-md);
-			}
-		}
-	}
-
-
-	h2, h3, h4 {
-		line-height: 1;
-	}
 
 	section {
 		padding-block: var(--size-sm);
@@ -166,6 +135,99 @@ body {
 	footer {
 		border-block-start: var(--size-2xs) solid var(--color-pr);
 		padding-block-start: var(--size-sm);
+	}
+}
+
+
+h2, h3, summary {
+	font-family: var(--font-serif);
+	font-weight: 500;
+	letter-spacing: var(--tracking-caps);
+	line-height: var(--leading-display);
+	text-wrap: balance;
+}
+
+h2 {
+	font-size: var(--type-title);
+}
+
+h3, summary {
+	font-size: var(--type-heading);
+}
+
+h4, strong {
+	font-family: var(--font-sans);
+	font-weight: 700;
+}
+
+h4 {
+	font-size: 1.25em;
+	line-height: var(--leading-display);
+	text-wrap: balance;
+}
+
+em, q {
+	font-style: italic;
+}
+
+a {
+	text-decoration-line: underline;
+	text-decoration-thickness: var(--border);
+	text-underline-offset: 0.2em;
+
+	&:hover {
+		color: var(--color-res);
+		font-weight: 600;
+	}
+
+	/* inline-block keeps the underline off the arrow */
+	&::after {
+		display: inline-block;
+		margin-inline-start: 0.25em;
+	}
+}
+
+a[href^='#']::after { content: '↓'; }
+a[href='#top']::after { content: '↑'; }
+
+
+
+nav {
+	margin-block: var(--space-block) var(--space-section);
+
+	/* FLEX: three groups stacked on mobile, side by side from tablet up */
+	> ul {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-block);
+
+		/* group labels: Original Article / Letter / My Response */
+		> li {
+			margin-block-start: 0;
+			font-family: var(--font-page);
+			font-size: var(--type-label);
+			letter-spacing: var(--tracking-caps);
+			text-transform: uppercase;
+		}
+
+		/* my responses keep my color, even in the table of contents */
+		> li:last-child {
+			color: var(--color-me);
+		}
+	}
+
+	/* the links under each label go back to reading size */
+	ul ul {
+		margin-block-start: var(--space-tight);
+		font-family: var(--font-lupton);
+		font-size: var(--type-text);
+		letter-spacing: normal;
+		text-transform: none;
+		line-height: 1.3;
+
+		li {
+			margin-block-start: var(--space-tight);
+		}
 	}
 }
 
