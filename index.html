@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>Jasmine's Manuscript Project</title>
 		<link href="reset.css" rel="stylesheet">
 		<link href="style.css" rel="stylesheet">
@@ -21,13 +23,16 @@
 				<p class="book-info">Ellen Lupton, 2010</p>
 			</section>
 
-			<p>Original Article:</p>
-			<p><a href="https://readings.design/PDF/thinkingwithtype_ellenlupton.pdf"><cite>thinking with type</cite></a></p>
-
 			<!-- I learned about the "nav" element on MDN. -->
 			<!-- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav -->
 			<nav>
 				<ul>
+					<li>
+						Original Article
+						<ul>
+							<li><a href="https://readings.design/PDF/thinkingwithtype_ellenlupton.pdf"><cite>thinking with type</cite></a></li>
+						</ul>
+					</li>
 					<li>
 						<a href="#letter">Letter</a>
 
@@ -174,26 +179,34 @@
 					<!-- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dl -->
 
 					<dl class="classification">
-						<dt class="class-humanist">Humanist</dt>
-						<dd>SABON</dd>
-
-						<dt class="class-transitional">Transitional</>
-						<dd>BASKERVVILLE</dd>
-
-						<dt class="class-modern">Modern</dt>
-						<dd>BODONI</dd>
-
-						<dt class="class-slab-serif">Slab Serif</>
-						<dd>CLARENDON</dd>
-
-						<dt class="class-humanist-sans">Humanist Sans Serif</>
-						<dd>GILL SANS</dd>
-
-						<dt class="class-transitional-sans">Transitional Sans Serif</dt>
-						<dd>HELVETICA</dd>
-
-						<dt class="class-geometric-sans">Geometric Sans Serif</></dt>
-						<dd>FUTURA</dd>
+						<div>
+							<dt class="class-humanist">Humanist</dt>
+							<dd>SABON</dd>
+						</div>
+						<div>
+							<dt class="class-transitional">Transitional</dt>
+							<dd>BASKERVILLE</dd>
+						</div>
+						<div>
+							<dt class="class-modern">Modern</dt>
+							<dd>BODONI</dd>
+						</div>
+						<div>
+							<dt class="class-slab-serif">Slab Serif</dt>
+							<dd>CLARENDON</dd>
+						</div>
+						<div>
+							<dt class="class-humanist-sans">Humanist Sans Serif</dt>
+							<dd>GILL SANS</dd>
+						</div>
+						<div>
+							<dt class="class-transitional-sans">Transitional Sans Serif</dt>
+							<dd>HELVETICA</dd>
+						</div>
+						<div>
+							<dt class="class-geometric-sans">Geometric Sans Serif</dt>
+							<dd>FUTURA</dd>
+						</div>
 					</dl>
 
 				</section>
@@ -219,11 +232,14 @@
 					</aside>
 
 					<dl class="punctuation">
-						<dt class="punctuation-transitional-sans">{[“‘,.;:’”]}</dt>
-						<dd>HELVETICA</dd>
-
-						<dt class="punctuation-modern">{[“‘,.;:’”]}</dt>
-						<dd>BODONI</dd>
+						<div>
+							<dt class="punctuation-transitional-sans">{[“‘,.;:’”]}</dt>
+							<dd>HELVETICA</dd>
+						</div>
+						<div>
+							<dt class="punctuation-modern">{[“‘,.;:’”]}</dt>
+							<dd>BODONI</dd>
+						</div>
 					</dl>
 
 				</section>
@@ -272,67 +288,77 @@
 				<!-- I also used <dl> here because each typeface name is a term followed by information describing its designer, foundry, and use. -->
 
 				<dl class="typeface-credit">
-					<dt>
+					<div>
+						<dt>
 						<a href="https://www.fontshare.com/fonts/sentient">Sentient</a>
-					</dt>
-					<dd>Noopur Choksi · Indian Type Foundry</dd>
-					<dd>Body Typeface</dd>
-
-					<dt>
+						</dt>
+						<dd>Noopur Choksi · Indian Type Foundry</dd>
+						<dd>Body Typeface</dd>
+					</div>
+					<div>
+						<dt>
 						<a href="https://www.fontshare.com/fonts/switzer">Switzer</a>
-					</dt>
-					<dd>Jérémie Hornus · Indian Type Foundry</dd>
-					<dd>Response Typeface</dd>
-
-					<dt>
+						</dt>
+						<dd>Jérémie Hornus · Indian Type Foundry</dd>
+						<dd>Response Typeface</dd>
+					</div>
+					<div>
+						<dt>
 						<a href="https://fonts.adobe.com/fonts/sabon">Sabon</a>
-					</dt>
-					<dd>Jan Tschichold · Monotype</dd>
-					<dd>Type Classification—Humanist</dd>
-
-					<dt>
+						</dt>
+						<dd>Jan Tschichold · Monotype</dd>
+						<dd>Type Classification—Humanist</dd>
+					</div>
+					<div>
+						<dt>
 						<a href="https://fonts.adobe.com/fonts/baskerville">Baskerville</a>
-					</dt>
-					<dd>H. Berthold · Monotype</dd>
-					<dd>Type Classification—Transitional</dd>
-
-					<dt>
+						</dt>
+						<dd>H. Berthold · Monotype</dd>
+						<dd>Type Classification—Transitional</dd>
+					</div>
+					<div>
+						<dt>
 						<a href="https://fonts.adobe.com/fonts/bodoni">Bodoni</a>
-					</dt>
-					<dd>Gert Wiescher & Morris Fuller Benton · Monotype</dd>
-					<dd>Type Classification—Modern</dd>
-
-					<dt>
+						</dt>
+						<dd>Gert Wiescher & Morris Fuller Benton · Monotype</dd>
+						<dd>Type Classification—Modern</dd>
+					</div>
+					<div>
+						<dt>
 						<a href="https://fonts.adobe.com/fonts/clarendon-urw">Clarendon URW</a>
-					</dt>
-					<dd>URW Type Foundry</dd>
-					<dd>Type Classification—Slab Serif</dd>
-
-					<dt>
+						</dt>
+						<dd>URW Type Foundry</dd>
+						<dd>Type Classification—Slab Serif</dd>
+					</div>
+					<div>
+						<dt>
 						<a href="https://fonts.adobe.com/fonts/gill-sans-nova">Gill Sans Nova</a>
-					</dt>
-					<dd>Eric Gill & George Ryan · Monotype</dd>
-					<dd>Type Classification—Humanist Sans Serif</dd>
-
-					<dt>
+						</dt>
+						<dd>Eric Gill & George Ryan · Monotype</dd>
+						<dd>Type Classification—Humanist Sans Serif</dd>
+					</div>
+					<div>
+						<dt>
 						<a href="https://fonts.adobe.com/fonts/helvetica">Helvetica</a>
-					</dt>
-					<dd>Linotype Design Studio & Max Miedinger · Monotype</dd>
-					<dd>Type Classification—Transitional Sans Serif</dd>
-
-					<dt>
+						</dt>
+						<dd>Linotype Design Studio & Max Miedinger · Monotype</dd>
+						<dd>Type Classification—Transitional Sans Serif</dd>
+					</div>
+					<div>
+						<dt>
 						<a href="https://fonts.adobe.com/fonts/futura-pt">Futura PT</a>
-					</dt>
-					<dd>Isabella Chaeva, Paul Renner, Vladimir Andrich & Vladimir Yefimov · Paratype</dd>
-					<dd>Type Classification—Geometric Sans Serif</dd>
+						</dt>
+						<dd>Isabella Chaeva, Paul Renner, Vladimir Andrich & Vladimir Yefimov · Paratype</dd>
+						<dd>Type Classification—Geometric Sans Serif</dd>
+					</div>
 				</dl>
 
 		</section>
 
 		<footer>
-			<p>Jasmine Chang</p>
+			<p>Designed & Developed © Jasmine Chang</p>
 			<p>Typography & Interaction · Fall 2026</p>
-			<a href="#top">Back to top ↑</a>
+			<a href="#top">Back to top</a>
 
 			<!-- I referenced the example and learned from MDN that href="#top" can be used to link back to the top of the current page. -->
 			<!-- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a -->
